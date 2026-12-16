@@ -2,16 +2,16 @@
   <blockquote>
     <%= content %>
   </blockquote>
-</div>
-<% attribution = attr 'attribution'; citation = attr 'citetitle' %>
-<% if attribution || citation %>
-<div class="attribution">
-  <% if attribution %>
+  <% attribution = attr 'attribution'; citation = attr 'citetitle' %>
+  <% if attribution || citation %>
+  <div class="attribution">
+    <% if attribution %>
     <span class="author">&#8212; <%= attribution %></span>
-  <% end %>
-  <% if citation %>
-    <br>
+    <% end %>
+    <% if citation %>
+    <% if attribution %><span class="sep">&#8212;</span><% end %>
     <cite><%= citation %></cite>
+    <% end %>
+  </div>
   <% end %>
 </div>
-<% end %>

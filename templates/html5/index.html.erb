@@ -1,3 +1,4 @@
+<% docname = document.attr('docname') %>
 <!doctype html>
 <html lang="en">
 <head>
@@ -7,25 +8,41 @@
   <link rel="icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="img/icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#eef6f0">
+  <meta name="theme-color" content="#d5e7dc">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amaranth:wght@400;700&family=DM+Sans:opsz,wght@9..40,300..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-  <header>
-    <a href="index.html">Some(Blog)</a>
-  </header>
+  <div class="desktop">
+    <header class="menubar">
+      <a class="brand" href="index.html"><span class="flag" aria-hidden="true"></span>Some(Blog)</a>
+      <nav aria-label="Site">
+        <a href="index.html"<% if docname == 'index' %> class="active" aria-current="page"<% end %>>Articles</a>
+      </nav>
+    </header>
 
-  <main>
-    <%= content %>
-  </main>
+    <section class="window">
+      <div class="titlebar">
+        <span class="close" aria-hidden="true"></span>
+        <span class="title"><%= docname == 'index' ? 'Articles' : document.title %></span>
+      </div>
+      <div class="window-body">
+        <main<% if docname == 'index' %> class="index-page"<% else %> class="article"<% end %>>
+          <% if docname != 'index' %>
+          <h1><%= document.title %></h1>
+          <% end %>
+          <%= content %>
+        </main>
+      </div>
+    </section>
 
-  <footer>
-    © 2026
-  </footer>
+    <footer>
+      <span>© 2026</span>
+    </footer>
+  </div>
 
   <script>
     if ("serviceWorker" in navigator) {

@@ -1,4 +1,4 @@
-const cacheName = "some-blog-v1";
+const cacheName = "some-blog-v3";
 const cacheAssets = [
 	"./",
 	"./index.html",
@@ -8,7 +8,7 @@ const cacheAssets = [
 	"./img/icon-192.png",
 	"./img/icon-512.png",
 	"./vendor/highlight/highlight.min.js",
-	"./vendor/highlight/github.min.css",
+	"./fonts/Absans-Regular.woff2",
 	"./fonts/JetBrainsMono-Regular.woff2",
 	"./fonts/JetBrainsMono-Bold.woff2"
 ];

@@ -1,29 +1,19 @@
-.PHONY: all pdf html clean serve 
+.PHONY: all pdf html clean serve
 
-SOURCE=./content/*.adoc 
+SOURCE=./content/*.adoc
 DESTINATION=dist
 TEMPLATES=templates
-CP=$(shell sh -c 'cygpath -w /usr/bin')/cp.exe
-RM=$(shell sh -c 'cygpath -w /usr/bin')/rm.exe
 
 all: html
 
 pdf:
-	asciidoctor-pdf -D ${DESTINATION}/pdf/ ${SOURCE} 
+	asciidoctor-pdf -D ${DESTINATION}/pdf/ ${SOURCE}
 
 html:
-	asciidoctor -D ${DESTINATION}/html/ -T ${TEMPLATES} -b html ${SOURCE}
-	${CP} style.css ${DESTINATION}/html/style.css
-	${CP} favicon.ico ${DESTINATION}/html/favicon.ico
-	${CP} manifest.webmanifest ${DESTINATION}/html/manifest.webmanifest
-	${CP} service-worker.js ${DESTINATION}/html/service-worker.js
-	${CP} -r img ${DESTINATION}/html/img
-	${CP} -r vendor ${DESTINATION}/html/vendor
-	${CP} -r fonts ${DESTINATION}/html/fonts
+	ruby build.rb
 
 clean:
-	${RM} -rf ${DESTINATION}
+	ruby build.rb clean
 
 serve: html
-	npx browser-sync start --server dist/html --files "dist/html/**/*" --no-notify --no-ui --port 3201 
-
+	ruby serve.rb
