@@ -5,6 +5,5 @@ If you don't believe in something, you'll fall for everything
 
 == Articles
 * link:daily-offline-hours.html[Experimental: Daily offline hour] 
-* link:llm-use-on-this-blog.html[LLM use on this blog]
 * link:quotes-and-robots.html[Quotes and robots]
 * link:thinking-transistors.html[On thinking transistors]
